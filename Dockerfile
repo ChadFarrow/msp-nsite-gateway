@@ -29,5 +29,8 @@ ENV PORT=8080 \
     BLOB_CACHE_DIR=/data/verified-blobs \
     STATS_PATH=/data/stats.db
 
+# Caddy listens on $PORT; the upstream image also declares 3000, which is internal only.
+EXPOSE 8080
+
 ENTRYPOINT ["/tini", "--", "/usr/local/bin/msp-entrypoint.sh"]
 CMD []
