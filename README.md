@@ -31,7 +31,7 @@ All defaults are in the `Dockerfile`; the host needs no variables. Override any 
 |---|---|---|
 | `NSITE_DOMAIN` | `nsite.musicsideproject.com` | The wildcard the filter accepts; also the gateway's `PUBLIC_DOMAIN` unless that is set |
 | `NOSTR_RELAYS` | damus, primal, nos.lol, relay.nsite.lol | Must include MSP's `NSITE_RELAYS` (`src/utils/nsite.ts` in MSP-2.0). Change both together |
-| `RLEAY_SYNC_INTERVAL` | `live` | Upstream's spelling. A republished feed is served in about 0.1 s; without `live` the old feed stayed for about 54 s |
+| `RLEAY_SYNC_INTERVAL` | `live` | Upstream's spelling. With these defaults a republished feed was served in about 0.1 s (local relay test); without `live` the old feed stayed for about 54 s |
 | `RELAY_SYNC_LOOKBACK` | `86400` | Loads one day of manifests at start: about 68 MiB instead of about 300 MiB. On-demand lookups ignore it |
 | `MANIFEST_STALE_TIME` | `30` | Fallback re-check if the live subscription drops |
 | `SITE_CACHE_MAX_AGE` | `30` | Same edge freshness as MSP's hosted feeds |
@@ -44,10 +44,10 @@ All defaults are in the `Dockerfile`; the host needs no variables. Override any 
 
 1. Make a **new Railway project** for this service only ("Deploy from GitHub repo", this repo). A project of its own keeps anything else off the private network the gateway can reach: it fetches whatever server a stranger's manifest names.
 2. Add a **volume** mounted at `/data` (1 GB is plenty).
-3. If the service settings offer a memory limit, set it to 512 MB.
-4. Add the **custom domain** `*.nsite.musicsideproject.com`. Railway shows three DNS records: a CNAME for the wildcard, a CNAME for `_acme-challenge`, and a TXT for ownership.
+3. Add the variable `PORT` = `8080`. If the service settings offer a memory limit, set it to 512 MB.
+4. Add the **custom domain** `*.nsite.musicsideproject.com`, with target port **8080** (not 3000: that is the gateway behind the filter, reachable only inside the container). Railway shows three DNS records: a CNAME for the wildcard, a CNAME for `_acme-challenge`, and a TXT for ownership.
 5. Add those three records at the DNS host of `musicsideproject.com` (Squarespace). If it refuses a wildcard CNAME, stop: the fallback is a separate DNS host for `nsite.musicsideproject.com` by NS delegation.
-6. When the certificate is issued, check one known MSP feed:
+6. When the certificate is issued, check one known MSP feed (the "MSP 2.0 Test Album" test feed; if its owner republishes it, the hash changes):
 
    ```sh
    curl -sI https://664w0elbb08mbgq1rp64h5y4xnglhulcjw43xh8rpr7w9n1tooa8d0625c.nsite.musicsideproject.com/feed.xml
