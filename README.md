@@ -8,7 +8,7 @@ https://<50-char base36 pubkey><site id>.nsite.musicsideproject.com/feed.xml
 
 The gateway stores no feed and holds no key. The feed is a file on the musician's Blossom server, named by a kind 35128 manifest they sign; any NIP-5A gateway (nsite.lol, nsite.run, this one) serves the same bytes under the same label. The URL itself does name this domain, so the domain and a running gateway must stay for as long as a feed uses it.
 
-Design and measurements: `docs/superpowers/specs/2026-11-30-nsite-gateway-design.md` in [MSP-2.0](https://github.com/ChadFarrow/MSP-2.0) (on the branch `nsite-gateway-plan` until it merges).
+Design and measurements: [`docs/superpowers/specs/2026-11-30-nsite-gateway-design.md`](https://github.com/ChadFarrow/MSP-2.0/blob/master/docs/superpowers/specs/2026-11-30-nsite-gateway-design.md) in MSP-2.0 (merged in [#198](https://github.com/ChadFarrow/MSP-2.0/pull/198)).
 
 ## How it works
 
