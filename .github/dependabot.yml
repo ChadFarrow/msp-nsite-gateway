@@ -1,0 +1,12 @@
+version: 2
+updates:
+  # Proposes new digests for the two FROM lines. Upstream changes often:
+  # read its commits before merging, and check the env names in the Dockerfile.
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: monthly
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

@@ -1,0 +1,10 @@
+{
+  "name": "msp-nsite-gateway-tools",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Test helpers for the gateway; not part of the image.",
+  "type": "module",
+  "dependencies": {
+    "nostr-tools": "^2.26.1"
+  }
+}
