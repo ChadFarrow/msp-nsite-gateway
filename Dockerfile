@@ -4,7 +4,7 @@ FROM caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20f
 # Upstream gateway, unchanged: https://github.com/hzrd149/nsite-gateway (MIT).
 # Pinned by digest (deno.json version 3.8.1 at the pin). Bump it on purpose:
 # read upstream's changes first and check that every env name below still exists.
-FROM ghcr.io/hzrd149/nsite-gateway:master@sha256:ef34889e4c2ce91b09192570bdf71d718acae4e3012a7a6e13a099dca4cb199c
+FROM ghcr.io/hzrd149/nsite-gateway:master@sha256:41d8735d363efe7e0ef285dc9b1b27cdd546628c6c84ed7f853975204a86484b
 
 COPY --from=caddy /usr/bin/caddy /usr/local/bin/caddy
 COPY Caddyfile /etc/caddy/Caddyfile
